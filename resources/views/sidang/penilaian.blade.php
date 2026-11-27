@@ -31,8 +31,8 @@
             <x-ui.info-row label="Judul">{{ $s->pengajuanTesis->judul_tesis ?? '-' }}</x-ui.info-row>
             <x-ui.info-row label="Jadwal">{{ optional($s->waktu_mulai)->format('d/m/Y H:i') }} – {{ optional($s->waktu_selesai)->format('H:i') }}</x-ui.info-row>
             <x-ui.info-row label="Ruang">
-                @if(filled($s->ruangan))
-                    {{ $s->ruangan }}
+                @if($s->ruanganResmi())
+                    {{ $s->ruanganResmi() }}
                 @elseif(filled($s->link_zoom))
                     Daring — <a href="{{ $s->link_zoom }}" target="_blank" class="text-primary-700 underline">{{ $s->link_zoom }}</a>
                 @else

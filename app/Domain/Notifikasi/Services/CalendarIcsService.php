@@ -23,7 +23,7 @@ class CalendarIcsService
 
         $mahasiswa = $sidang->pengajuanTesis->mahasiswa->name ?? '-';
         $summary = 'Sidang ' . strtoupper($sidang->tahap_sidang) . ' — ' . $mahasiswa;
-        $location = $sidang->ruangan ?: ($sidang->link_zoom ?: 'Daring');
+        $location = $sidang->ruanganResmi() ?: ($sidang->link_zoom ?: 'Daring');
         $description = $sidang->link_zoom
             ? 'Link Zoom: ' . $sidang->link_zoom
             : 'Sidang tesis SIM-TESIS FKIP UNS.';

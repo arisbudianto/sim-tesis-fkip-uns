@@ -52,4 +52,32 @@ class AktivitasSidang extends Model
     {
         return $this->belongsTo(User::class, 'komisi_tesis_id');
     }
+
+    /**
+     * Ruangan fisik yang sebenarnya. "TBA" hanyalah placeholder yang diisi
+     * sistem bila ruangan dan link Zoom sama-sama kosong, jadi tidak dianggap
+     * ruangan: begitu Link Zoom diisi, tempat sidang tampil sebagai Zoom.
+     */
+    public function ruanganResmi(): ?string
+    {
+        $r = trim((string) $this->ruangan);
+
+        return ($r === '' || strcasecmp($r, 'TBA') === 0) ? null : $r;
+    }
+
+    /** Teks "Tempat" untuk surat/dokumen: ruangan, link Zoom, keduanya, atau TBA. */
+    public function tempatLabel(): string
+    {
+        $ruang = $this->ruanganResmi();
+        $zoom = trim((string) $this->link_zoom);
+
+        if ($ruang && $zoom !== '') {
+            return $ruang.' (Zoom: '.$zoom.')';
+        }
+        if ($zoom !== '') {
+            return 'Zoom Meeting: '.$zoom;
+        }
+
+        return $ruang ?? 'TBA';
+    }
 }

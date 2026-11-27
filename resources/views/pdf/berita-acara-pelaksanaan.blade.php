@@ -10,7 +10,7 @@
 <p>
 Berita Acara Pelaksanaan (BAP) ini menyatakan bahwa telah dilaksanakan sidang <b>{{ ucfirst($sidang->tahap_sidang) }}</b>
 pada {{ $sidang->waktu_mulai->translatedFormat('l, d F Y') }} pukul {{ $sidang->waktu_mulai->format('H:i') }} WIB
-bertempat di {{ $sidang->ruangan ?? $sidang->link_zoom ?? '-' }}, dengan hasil sebagai berikut:
+bertempat di {{ $sidang->tempatLabel() }}, dengan hasil sebagai berikut:
 </p>
 
 <table class="content-table">

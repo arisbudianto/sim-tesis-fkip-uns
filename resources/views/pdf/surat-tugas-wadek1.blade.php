@@ -23,7 +23,7 @@ Pendidikan Guru Vokasi:</p>
 <tr><th>Judul Tesis</th><td>{{ $tesis?->judul_tesis ?? '-' }}</td></tr>
 <tr><th>Hari, Tanggal</th><td>{{ $sidang->waktu_mulai?->translatedFormat('l, d F Y') ?? '-' }}</td></tr>
 <tr><th>Waktu</th><td>{{ $sidang->waktu_mulai?->format('H:i') ?? '-' }}&ndash;{{ $sidang->waktu_selesai?->format('H:i') ?? '-' }} WIB</td></tr>
-<tr><th>Tempat</th><td>{{ $sidang->ruangan ?? $sidang->link_zoom ?? '-' }}</td></tr>
+<tr><th>Tempat</th><td>{{ $sidang->tempatLabel() }}</td></tr>
 </table>
 
 <fieldset-title>Susunan Dewan Penguji</fieldset-title>

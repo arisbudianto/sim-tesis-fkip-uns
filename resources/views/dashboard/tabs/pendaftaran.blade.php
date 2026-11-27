@@ -48,8 +48,8 @@
                                     <div class="font-semibold">{{ optional($sidangSempro->waktu_mulai)->translatedFormat('d F Y, H:i') ?? $sidangSempro->waktu_mulai }}</div>
                                     <div class="text-slate-500 text-[11px]">
                                         Ruang:
-                                        @if(filled($sidangSempro->ruangan))
-                                            {{ $sidangSempro->ruangan }}
+                                        @if($sidangSempro->ruanganResmi())
+                                            {{ $sidangSempro->ruanganResmi() }}
                                         @elseif(filled($sidangSempro->link_zoom))
                                             Daring (<a href="{{ $sidangSempro->link_zoom }}" target="_blank" class="underline">Link Zoom</a>)
                                         @else
@@ -178,7 +178,7 @@
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Ruangan (kosongkan kalau daring)</label>
                                             <input type="text" name="ruangan" class="ui-input" placeholder="Ruang Sidang FKIP"
-                                                value="{{ $sidangSempro->ruangan ?? '' }}">
+                                                value="{{ $sidangSempro->ruanganResmi() ?? '' }}">
                                         </div>
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Link Zoom (kalau daring)</label>
@@ -384,8 +384,8 @@
                                     <div class="font-semibold">{{ optional($sidangSemhas->waktu_mulai)->translatedFormat('d F Y, H:i') ?? $sidangSemhas->waktu_mulai }}</div>
                                     <div class="text-slate-500 text-[11px]">
                                         Ruang:
-                                        @if(filled($sidangSemhas->ruangan))
-                                            {{ $sidangSemhas->ruangan }}
+                                        @if($sidangSemhas->ruanganResmi())
+                                            {{ $sidangSemhas->ruanganResmi() }}
                                         @elseif(filled($sidangSemhas->link_zoom))
                                             Daring (<a href="{{ $sidangSemhas->link_zoom }}" target="_blank" class="underline">Link Zoom</a>)
                                         @else
@@ -504,7 +504,7 @@
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Ruangan (kosongkan kalau daring)</label>
                                             <input type="text" name="ruangan" class="ui-input" placeholder="Ruang Sidang FKIP"
-                                                value="{{ $sidangSemhas->ruangan ?? '' }}">
+                                                value="{{ $sidangSemhas->ruanganResmi() ?? '' }}">
                                         </div>
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Link Zoom (kalau daring)</label>
@@ -602,8 +602,8 @@
                                     <div class="font-semibold">{{ optional($sidangUjian->waktu_mulai)->translatedFormat('d F Y, H:i') ?? $sidangUjian->waktu_mulai }}</div>
                                     <div class="text-slate-500 text-[11px]">
                                         Ruang:
-                                        @if(filled($sidangUjian->ruangan))
-                                            {{ $sidangUjian->ruangan }}
+                                        @if($sidangUjian->ruanganResmi())
+                                            {{ $sidangUjian->ruanganResmi() }}
                                         @elseif(filled($sidangUjian->link_zoom))
                                             Daring (<a href="{{ $sidangUjian->link_zoom }}" target="_blank" class="underline">Link Zoom</a>)
                                         @else
@@ -705,7 +705,7 @@
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Ruangan (kosongkan kalau daring)</label>
                                             <input type="text" name="ruangan" class="ui-input" placeholder="Ruang Sidang FKIP"
-                                                value="{{ $sidangUjian->ruangan ?? '' }}">
+                                                value="{{ $sidangUjian->ruanganResmi() ?? '' }}">
                                         </div>
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Link Zoom (kalau daring)</label>

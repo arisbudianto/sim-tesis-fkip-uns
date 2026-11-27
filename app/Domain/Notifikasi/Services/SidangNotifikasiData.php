@@ -80,8 +80,8 @@ class SidangNotifikasiData
     protected static function lokasi(AktivitasSidang $sidang): string
     {
         $bagian = [];
-        if ($sidang->ruangan) {
-            $bagian[] = 'Ruang: ' . $sidang->ruangan;
+        if ($sidang->ruanganResmi()) {
+            $bagian[] = 'Ruang: ' . $sidang->ruanganResmi();
         }
         if ($sidang->link_zoom) {
             $bagian[] = 'Link Zoom: ' . $sidang->link_zoom;

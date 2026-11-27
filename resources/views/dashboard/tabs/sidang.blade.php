@@ -208,7 +208,7 @@
                     <tr>
                         <td><strong>{{ strtoupper($s->tahap_sidang) }}</strong></td>
                         <td>{{ $s->pengajuanTesis->mahasiswa->name ?? '-' }}</td>
-                        <td>{{ $s->waktu_mulai }} s.d {{ $s->waktu_selesai }}<br><span class="text-slate-500 text-[11px]">Ruang: {{ $s->ruangan ?? 'Zoom Cloud' }}</span></td>
+                        <td>{{ $s->waktu_mulai }} s.d {{ $s->waktu_selesai }}<br><span class="text-slate-500 text-[11px]">Ruang: {{ $s->ruanganResmi() ?? ($s->link_zoom ? 'Zoom Cloud' : 'TBA') }}</span></td>
                         <td>
                             @foreach($s->pengujiSidangs as $ps)
                                 &bull; {{ $ps->dosen->name }} (<em>{{ $ps->peran_penguji }}</em>)<br>

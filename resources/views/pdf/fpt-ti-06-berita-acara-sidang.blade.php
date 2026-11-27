@@ -11,7 +11,7 @@
 
 <p>
 Pada hari ini, {{ $sidang->waktu_mulai->translatedFormat('l, d F Y') }}, pukul {{ $sidang->waktu_mulai->format('H:i') }}&ndash;{{ $sidang->waktu_selesai->format('H:i') }} WIB,
-bertempat di {{ $sidang->ruangan ?? $sidang->link_zoom ?? '-' }}, telah dilaksanakan sidang
+bertempat di {{ $sidang->tempatLabel() }}, telah dilaksanakan sidang
 <b>{{ ucfirst($sidang->tahap_sidang) }}</b> atas nama mahasiswa berikut:
 </p>
 

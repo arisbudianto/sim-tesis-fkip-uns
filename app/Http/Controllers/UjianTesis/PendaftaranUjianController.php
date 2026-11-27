@@ -345,6 +345,11 @@ class PendaftaranUjianController extends Controller
         // kalau Ruangan MAUPUN Link Zoom sama-sama kosong.
         $ruangan = $validated['ruangan'] ?? null;
         $linkZoom = $validated['link_zoom'] ?? null;
+        // "TBA" hanya placeholder: bila masih tertinggal di isian lama dan
+        // Link Zoom kini diisi, anggap ruangan kosong (tempat = Zoom).
+        if (strcasecmp(trim((string) $ruangan), 'TBA') === 0) {
+            $ruangan = null;
+        }
         if (!filled($ruangan) && !filled($linkZoom)) {
             $ruangan = 'TBA';
         }

@@ -11,7 +11,7 @@
 <table class="content-table">
 <tr><th style="width:30%">Nama / NIM Mahasiswa</th><td>{{ $tesis->mahasiswa->name }} / {{ $tesis->mahasiswa->identifier }}</td></tr>
 <tr><th>Tanggal &amp; Waktu Sidang</th><td>{{ $sidang->waktu_mulai->translatedFormat('d F Y, H:i') }} WIB</td></tr>
-<tr><th>Ruangan / Zoom</th><td>{{ $sidang->ruangan ?? $sidang->link_zoom ?? '-' }}</td></tr>
+<tr><th>Ruangan / Zoom</th><td>{{ $sidang->tempatLabel() }}</td></tr>
 </table>
 
 <table class="content-table">

@@ -48,7 +48,7 @@
                         <td class="whitespace-nowrap">{{ $s->waktu_mulai }}</td>
                         <td>{{ strtoupper($s->tahap_sidang) }}</td>
                         <td>{{ $s->pengajuanTesis->mahasiswa->name ?? '-' }}</td>
-                        <td>{{ $s->ruangan ?? $s->link_zoom ?? '-' }}</td>
+                        <td>{{ $s->tempatLabel() }}</td>
                     </tr>
                     @empty
                     <tr><td colspan="4" class="text-center text-slate-500 py-6">Belum ada jadwal sidang mendatang.</td></tr>
