@@ -268,7 +268,7 @@ class PengajuanTesisController extends Controller
             abort(403, 'Mahasiswa tidak dapat mengubah data pengajuan tesis. Hubungi Komisi Tesis / Admin Program Studi untuk perubahan.');
         }
 
-        $dosens = User::where('role', 'dosen')->get();
+        $dosens = User::calonPembimbing()->orderBy('name')->get();
         $canEditPembimbing = $this->bolehAturPembimbing($user);
 
         return view('pembimbing.edit', compact('pengajuan', 'dosens', 'canEditPembimbing'));
@@ -473,7 +473,7 @@ class PengajuanTesisController extends Controller
      */
     public function kuotaTersedia(Request $request)
     {
-        $dosens = User::where('role', 'dosen')->orderBy('name')->get()->map(function ($dosen) {
+        $dosens = User::calonPembimbing()->orderBy('name')->get()->map(function ($dosen) {
             $terpakai = PengajuanTesis::where(function ($q) use ($dosen) {
                 $q->where('pembimbing_1_id', $dosen->id)
                   ->orWhere('pembimbing_2_id', $dosen->id);
@@ -484,9 +484,9 @@ class PengajuanTesisController extends Controller
                 'name' => $dosen->name,
                 'identifier' => $dosen->identifier,
                 'bidang_keahlian' => $dosen->bidang_keahlian,
-                'kuota_maksimum' => $dosen->kuota_bimbingan_maks,
+                'kuota_maksimum' => $dosen->kuotaEfektif(),
                 'kuota_terpakai' => $terpakai,
-                'sisa_kuota' => max(0, $dosen->kuota_bimbingan_maks - $terpakai),
+                'sisa_kuota' => max(0, $dosen->kuotaEfektif() - $terpakai),
             ];
         });
 

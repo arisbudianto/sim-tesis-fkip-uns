@@ -287,7 +287,7 @@
                 <label class="ui-label">Pembimbing 1 (Spesialis Studi)</label>
                 <select name="pembimbing_1_id" id="select-pemb1" class="ui-input" required>
                     @foreach($dosens as $d)
-                        <option value="{{ $d->id }}">{{ $d->name }} (Kuota Maks: {{ $d->kuota_bimbingan_maks }})</option>
+                        <option value="{{ $d->id }}">{{ $d->name }} (Kuota Maks: {{ $d->kuotaEfektif() }})</option>
                     @endforeach
                 </select>
                 <p class="text-[11.5px] text-slate-500 mt-1">Default diisi dari usulan mahasiswa; Anda boleh mengganti.</p>

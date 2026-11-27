@@ -52,7 +52,7 @@ class DashboardController extends Controller
         // sekarang selalu di-scope spesifik per role, bukan menampilkan
         // tabel semua mahasiswa ke siapa pun yang login.
         $pengajuans = PengajuanTesis::with(['mahasiswa', 'pembimbing1', 'pembimbing2', 'usulanPembimbing1', 'usulanPembimbing2', 'aktivitasSidangs.pengujiSidangs.dosen', 'pendaftaranSempro', 'pendaftaranSemhas', 'pendaftaranUjian'])->latest()->get();
-        $dosens = User::where('role', 'dosen')->get();
+        $dosens = User::calonPembimbing()->orderBy('name')->get();
         $komisi = User::where('role', 'komisi_tesis')->first();
         $mahasiswas = User::where('role', 'mahasiswa')->orderBy('identifier')->get();
         $stafs = User::whereIn('role', ['dosen', 'kaprodi', 'komisi_tesis', 'admin_prodi'])->orderBy('name')->get();
@@ -146,16 +146,16 @@ class DashboardController extends Controller
      */
     protected function dataKomisiTesis(): array
     {
-        $dosenKuota = User::where('role', 'dosen')->orderBy('name')->get()->map(function ($dosen) {
+        $dosenKuota = User::calonPembimbing()->orderBy('name')->get()->map(function ($dosen) {
             $terpakai = PengajuanTesis::where(function ($q) use ($dosen) {
                 $q->where('pembimbing_1_id', $dosen->id)->orWhere('pembimbing_2_id', $dosen->id);
             })->where('status_tahap', '!=', 'selesai_yudisium')->count();
 
             return [
                 'name' => $dosen->name,
-                'kuota_maksimum' => $dosen->kuota_bimbingan_maks,
+                'kuota_maksimum' => $dosen->kuotaEfektif(),
                 'kuota_terpakai' => $terpakai,
-                'sisa_kuota' => max(0, $dosen->kuota_bimbingan_maks - $terpakai),
+                'sisa_kuota' => max(0, $dosen->kuotaEfektif() - $terpakai),
             ];
         });
 

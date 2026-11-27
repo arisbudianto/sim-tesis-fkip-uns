@@ -27,6 +27,6 @@ class AdvisorQuotaEngine
             $query->where('id', '!=', $excludePengajuanId);
         }
 
-        return $query->count() < $dosen->kuota_bimbingan_maks;
+        return $query->count() < $dosen->kuotaEfektif();
     }
 }

@@ -43,7 +43,7 @@
                             <option value="">-- Belum Dipilih --</option>
                             @foreach($dosens as $d)
                                 <option value="{{ $d->id }}" @selected(old('pembimbing_1_id', $pengajuan->pembimbing_1_id) === $d->id)>
-                                    {{ $d->name }} (Kuota Maks: {{ $d->kuota_bimbingan_maks }})
+                                    {{ $d->name }} (Kuota Maks: {{ $d->kuotaEfektif() }})
                                 </option>
                             @endforeach
                         </select>
