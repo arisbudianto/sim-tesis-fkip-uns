@@ -1,6 +1,8 @@
     @php
         $bolehReset = Auth::user()->hasAnyRole(['admin_prodi', 'komisi_tesis']);
         $bolehKelola = Auth::user()->hasAnyRole(['admin_prodi', 'kaprodi', 'komisi_tesis']);
+        // Judul tesis mahasiswa hanya boleh diubah Komisi Tesis & Admin Prodi.
+        $bolehUbahJudul = Auth::user()->hasAnyRole(['admin_prodi', 'komisi_tesis']);
         $peranStaf = ['dosen' => 'Dosen', 'komisi_tesis' => 'Komisi Tesis', 'admin_prodi' => 'Admin Prodi', 'kaprodi' => 'Kaprodi'];
     @endphp
 
@@ -44,7 +46,7 @@
                                 <div class="flex flex-wrap gap-1.5">
                                     @if($bolehKelola)
                                     <button type="button" class="ui-btn ui-btn-sm ui-btn-outline"
-                                        @click="editUser = { id: '{{ $m->id }}', name: @js($m->name), identifier: @js($m->identifier), email: @js($m->email), nomor_wa: @js($m->nomor_wa) }">Edit</button>
+                                        @click="editUser = { id: '{{ $m->id }}', name: @js($m->name), identifier: @js($m->identifier), email: @js($m->email), nomor_wa: @js($m->nomor_wa), punya_pengajuan: {{ $pj ? 'true' : 'false' }}, judul_tesis: @js($pj?->judul_tesis) }">Edit</button>
                                     @endif
                                     @if($bolehReset)
                                     <form action="{{ route('pengguna.resetPassword', $m) }}" method="POST" onsubmit="return confirm('Reset password {{ $m->name }} ke user123?')">
@@ -125,6 +127,18 @@
                                 <input type="text" name="nomor_wa" class="ui-input" x-model="editUser.nomor_wa" placeholder="mis. 081234567890">
                                 <p class="text-[11px] text-slate-400 mt-1">Dipakai untuk mengirim notifikasi jadwal sidang via WhatsApp. Boleh dikosongkan.</p>
                             </div>
+                            @if($bolehUbahJudul)
+                            <div class="ui-field">
+                                <label class="ui-label">Judul Tesis</label>
+                                <template x-if="editUser.punya_pengajuan">
+                                    <textarea name="judul_tesis" rows="3" maxlength="500" class="ui-input" x-model="editUser.judul_tesis" required></textarea>
+                                </template>
+                                <template x-if="!editUser.punya_pengajuan">
+                                    <input type="text" class="ui-input bg-slate-50 text-slate-400" value="Belum mengajukan judul" disabled>
+                                </template>
+                                <p class="text-[11px] text-slate-400 mt-1">Perubahan judul berlaku untuk dokumen yang dibuat setelahnya; surat yang sudah dicetak tidak berubah.</p>
+                            </div>
+                            @endif
                             <div class="flex justify-end gap-2">
                                 <button type="button" @click="editUser = null" class="ui-btn ui-btn-sm ui-btn-outline">Batal</button>
                                 <button type="submit" class="ui-btn ui-btn-sm ui-btn-primary">Simpan Perubahan</button>

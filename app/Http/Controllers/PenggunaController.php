@@ -151,7 +151,26 @@ class PenggunaController extends Controller
             $rules['pangkat_golongan'] = 'nullable|string|max:100';
         }
 
+        // Judul tesis mahasiswa: hanya Komisi Tesis & Admin Prodi. Field ini
+        // diabaikan untuk peran lain (termasuk Kaprodi) dan untuk akun staf.
+        $bolehUbahJudul = !$isStaf
+            && $aktor->hasAnyRole(['komisi_tesis', 'admin_prodi'])
+            && $request->has('judul_tesis');
+        if ($bolehUbahJudul) {
+            $rules['judul_tesis'] = 'required|string|max:500';
+        }
+
         $validated = $request->validate($rules);
+
+        $judulBerubah = null;
+        if ($bolehUbahJudul) {
+            $pengajuan = PengajuanTesis::where('mahasiswa_id', $user->id)->first();
+            $judulBaru = trim(preg_replace('/\s+/u', ' ', $validated['judul_tesis']));
+            if ($pengajuan && $judulBaru !== '' && $judulBaru !== $pengajuan->judul_tesis) {
+                $judulBerubah = ['pengajuan_id' => $pengajuan->id, 'dari' => $pengajuan->judul_tesis, 'ke' => $judulBaru];
+                $pengajuan->update(['judul_tesis' => $judulBaru]);
+            }
+        }
 
         $user->name = $validated['name'];
         $user->identifier = $validated['identifier'];
@@ -173,7 +192,15 @@ class PenggunaController extends Controller
             "Mengubah data akun {$user->name} ({$user->identifier})."
         );
 
-        return back()->with('success', "Data {$user->name} berhasil diperbarui.");
+        if ($judulBerubah) {
+            AuditLogger::log(
+                $aktor, 'pengajuan.ubahJudul', 'PengajuanTesis', $judulBerubah['pengajuan_id'],
+                "Mengubah judul tesis {$user->name} ({$user->identifier}).",
+                $judulBerubah
+            );
+        }
+
+        return back()->with('success', "Data {$user->name} berhasil diperbarui".($judulBerubah ? ' (termasuk judul tesis).' : '.'));
     }
 
     /**
