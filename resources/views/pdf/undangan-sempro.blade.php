@@ -29,7 +29,11 @@
 
 @section('konten')
 @foreach($pengujiList as $i => $tujuan)
-<div @if($i > 0) style="page-break-before: always; padding-top: 20px;" @endif>
+<div @if($i > 0) style="page-break-before: always;" @endif>
+@if($i > 0)
+    {{-- Kop hanya otomatis di halaman pertama (layout); surat untuk penguji berikutnya perlu kop sendiri. --}}
+    @include('pdf.partials.kop')
+@endif
 
 <table style="border:none; width:100%;">
 <tr>
