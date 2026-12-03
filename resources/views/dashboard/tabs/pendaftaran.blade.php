@@ -178,7 +178,7 @@
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Ruangan (kosongkan kalau daring)</label>
                                             <input type="text" name="ruangan" class="ui-input" placeholder="Ruang Sidang FKIP"
-                                                value="{{ $sidangSempro->ruanganResmi() ?? '' }}">
+                                                value="{{ $sidangSempro?->ruanganResmi() ?? '' }}">
                                         </div>
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Link Zoom (kalau daring)</label>
@@ -504,7 +504,7 @@
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Ruangan (kosongkan kalau daring)</label>
                                             <input type="text" name="ruangan" class="ui-input" placeholder="Ruang Sidang FKIP"
-                                                value="{{ $sidangSemhas->ruanganResmi() ?? '' }}">
+                                                value="{{ $sidangSemhas?->ruanganResmi() ?? '' }}">
                                         </div>
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Link Zoom (kalau daring)</label>
@@ -705,7 +705,7 @@
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Ruangan (kosongkan kalau daring)</label>
                                             <input type="text" name="ruangan" class="ui-input" placeholder="Ruang Sidang FKIP"
-                                                value="{{ $sidangUjian->ruanganResmi() ?? '' }}">
+                                                value="{{ $sidangUjian?->ruanganResmi() ?? '' }}">
                                         </div>
                                         <div class="ui-field !mb-0">
                                             <label class="ui-label">Link Zoom (kalau daring)</label>
